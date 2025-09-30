@@ -12,6 +12,9 @@ abstract class ImagesAssets {
   static const String sebhaBackground = "$base/sebha_background.png";
   static const String sebhaBody = "$base/sebha_body.png";
   static const String sebhaUp = "$base/sebha_up.png";
+  static const String hadithBackground = "$base/hadith_background.png";
+  static const String hadithBottomDecoration = "$base/hadith_bottom_decoration.png";
+  static const String hadithCardBackground = "$base/hadith_card_background.png";
 
 }
 
