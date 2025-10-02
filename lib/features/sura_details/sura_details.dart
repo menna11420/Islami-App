@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:islami_app/core/resources/assets_manager.dart';
 import 'package:islami_app/core/resources/colors_manager.dart';
+import 'package:islami_app/features/main_layout/quran_tan/sura_item.dart';
 import 'package:islami_app/models/sura_model.dart';
 class SuraDetails extends StatefulWidget {
   const SuraDetails({super.key});
@@ -11,23 +12,31 @@ class SuraDetails extends StatefulWidget {
 }
 
 class _SuraDetailsState extends State<SuraDetails> {
-  late SuraModel suraModel;
+  late SuraDetailsArguments suraArguments;
   String suraContent = "";
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    suraArguments.mostRecentKey.currentState?.fetchRecentSuras();
+  }
 
   @override
   void didChangeDependencies() {
     // TODO: implement didChangeDependencies
     super.didChangeDependencies();
-    suraModel = ModalRoute.of(context)?.settings.arguments as SuraModel;
-    loadSuraContent(suraModel.suraIndex);
+    suraArguments = ModalRoute.of(context)?.settings.arguments as SuraDetailsArguments;
+    loadSuraContent(suraArguments.sura.suraIndex);
   }
+
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(suraModel.suraNameEn,),
+        title: Text(suraArguments.sura.suraNameEn,),
       ),
       body: Column(
         children: [
@@ -41,7 +50,7 @@ class _SuraDetailsState extends State<SuraDetails> {
                   Image.asset(ImagesAssets.rightCorner),
                 ],
               ),
-              Text(suraModel.suraNameAr,style: TextStyle(fontSize: 24,color: ColorsManager.gold,fontWeight: FontWeight.bold),),
+              Text(suraArguments.sura.suraNameAr,style: TextStyle(fontSize: 24,color: ColorsManager.gold,fontWeight: FontWeight.bold),),
 
     ],
           ),

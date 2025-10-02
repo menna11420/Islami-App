@@ -3,6 +3,7 @@ import 'package:islami_app/core/extensions/context_extensions.dart';
 import 'package:islami_app/core/resources/assets_manager.dart';
 import 'package:islami_app/core/resources/colors_manager.dart';
 import 'package:islami_app/features/main_layout/quran_tan/most_recent_item.dart';
+import 'package:islami_app/features/main_layout/quran_tan/most_recent_suras.dart';
 import 'package:islami_app/features/main_layout/quran_tan/sura_item.dart';
 import 'package:islami_app/models/sura_model.dart';
 
@@ -15,6 +16,7 @@ class QuranTab extends StatefulWidget {
 
 class _QuranTabState extends State<QuranTab> {
   List<SuraModel> filteredSuras = SuraModel.suras;
+  GlobalKey<MostRecentSurasState> mostRecentKey = GlobalKey<MostRecentSurasState>();
 
   @override
   Widget build(BuildContext context) {
@@ -76,15 +78,7 @@ class _QuranTabState extends State<QuranTab> {
               ),
             ),
             SizedBox(height: 10),
-            SizedBox(
-              height: context.getHeight * 0.17,
-              child: ListView.separated(
-                separatorBuilder: (context, index) => SizedBox(width: 10),
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (context, index) => MostRecentItem(),
-                itemCount: 10,
-              ),
-            ),
+            MostRecentSuras(key: mostRecentKey,),
             SizedBox(height: 10),
             Text(
               "Suras List",
@@ -106,7 +100,7 @@ class _QuranTabState extends State<QuranTab> {
                 color: ColorsManager.white,
               ),
               scrollDirection: Axis.vertical,
-              itemBuilder: (context, index) => SuraItem(sura: filteredSuras[index],),
+              itemBuilder: (context, index) => SuraItem(sura: filteredSuras[index],mostRecentKey: mostRecentKey,),
               itemCount: filteredSuras.length,
             ),
           ],
