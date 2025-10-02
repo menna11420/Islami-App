@@ -102,15 +102,15 @@ class OnBoarding extends StatelessWidget {
       done: Text("Done",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: ColorsManager.gold),),
       back: Text("Back",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: ColorsManager.gold),),
       next: Text("Next",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: ColorsManager.gold),),
-      onDone: (){
-        Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
-      },
-      // onDone: () async {
-      //   final prefs = await SharedPreferences.getInstance();
-      //   await prefs.setBool('onboarding_done', true);
+      // onDone: (){
       //   Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
-      //
       // },
+      onDone: () async {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('onboarding_done', true);
+        Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
+
+      },
       dotsDecorator: DotsDecorator(
         size: Size.square(8),
         activeSize: Size(16, 8),

@@ -19,24 +19,24 @@ class _SplashScreenState extends State<SplashScreen> {
     navigate();
   }
 
-  void navigate() {
-    Future.delayed(Duration(seconds: 2), () {
-        Navigator.pushReplacementNamed(context, RoutesManager.onBoarding);
-      }
-    );
-  }
-
-  // void navigate() async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   final seenOnboarding = prefs.getBool('onboarding_done') ?? false;
-  //   Future.delayed(const Duration(seconds: 2), () {
-  //     if (seenOnboarding) {
-  //       Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
-  //     } else {
+  // void navigate() {
+  //   Future.delayed(Duration(seconds: 2), () {
   //       Navigator.pushReplacementNamed(context, RoutesManager.onBoarding);
   //     }
-  //   });
+  //   );
   // }
+
+  void navigate() async {
+    final prefs = await SharedPreferences.getInstance();
+    final seenOnboarding = prefs.getBool('onboarding_done') ?? false;
+    Future.delayed(const Duration(seconds: 2), () {
+      if (seenOnboarding) {
+        Navigator.pushReplacementNamed(context, RoutesManager.mainLayout);
+      } else {
+        Navigator.pushReplacementNamed(context, RoutesManager.onBoarding);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
