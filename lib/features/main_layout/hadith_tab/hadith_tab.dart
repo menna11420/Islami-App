@@ -9,8 +9,9 @@ class HadithTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Container(
+      padding: EdgeInsets.only(top: 12,left: 8,right: 8),
+      margin: EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(ImagesAssets.hadithBackground),
         fit: BoxFit.fill
@@ -20,16 +21,18 @@ class HadithTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Image.asset(ImagesAssets.islamiLogo),
-          CarouselSlider(
-            options: CarouselOptions(
-                height: double.infinity,
-                enlargeCenterPage: true,
-              enlargeFactor: 0.2,
-              viewportFraction: 0.8,
+          Expanded(
+            child: CarouselSlider(
+              options: CarouselOptions(
+                  height: double.infinity,
+                  enlargeCenterPage: true,
+                enlargeFactor: 0.2,
+                viewportFraction: 0.8,
+              ),
+              items: List.generate(50, (index)=>index+1).map((index) {
+                return HadithItem(index: index,);
+              }).toList(),
             ),
-            items: List.generate(50, (index)=>index+1).map((index) {
-              return HadithItem(index: index,);
-            }).toList(),
           )
         ],
       ),

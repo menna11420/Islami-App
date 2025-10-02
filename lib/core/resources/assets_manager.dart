@@ -15,6 +15,11 @@ abstract class ImagesAssets {
   static const String hadithBackground = "$base/hadith_background.png";
   static const String hadithBottomDecoration = "$base/hadith_bottom_decoration.png";
   static const String hadithCardBackground = "$base/hadith_card_background.png";
+  static const String mosque = "$base/mosque.png";
+  static const String prayer = "$base/prayer.png";
+  static const String quran = "$base/quran.png";
+  static const String radio = "$base/radio.png";
+  static const String welcome = "$base/welcome.png";
 
 }
 
