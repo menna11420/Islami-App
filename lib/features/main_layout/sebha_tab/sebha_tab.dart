@@ -65,7 +65,7 @@ class _SebhaTabState extends State<SebhaTab> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Image.asset(ImagesAssets.sebhaUp),
-                    GestureDetector(
+                    InkWell(
                       onTap: _rotateSebha,
                       child: Transform.rotate(
                         angle: angle,

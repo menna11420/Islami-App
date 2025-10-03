@@ -19,12 +19,6 @@ class _SplashScreenState extends State<SplashScreen> {
     navigate();
   }
 
-  // void navigate() {
-  //   Future.delayed(Duration(seconds: 2), () {
-  //       Navigator.pushReplacementNamed(context, RoutesManager.onBoarding);
-  //     }
-  //   );
-  // }
 
   void navigate() async {
     final prefs = await SharedPreferences.getInstance();

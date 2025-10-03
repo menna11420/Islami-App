@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:islami_app/config/theme/theme_manager.dart';
 import 'package:islami_app/core/routes_manager/routes_manager.dart';
 
-import 'core/resources/colors_manager.dart';
 
 void main() {
   runApp(IslamiApp());

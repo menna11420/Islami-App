@@ -1,7 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:islami_app/core/resources/assets_manager.dart';
-import 'package:islami_app/core/resources/colors_manager.dart';
 import 'package:islami_app/features/main_layout/hadith_tab/hadith_item.dart';
 
 class HadithTab extends StatelessWidget {
