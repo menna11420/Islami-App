@@ -15,13 +15,12 @@ class MostRecentSurasState extends State<MostRecentSuras> {
   List<SuraModel> mostRecentSuras = [];
 
   void fetchRecentSuras()async{
-    mostRecentSuras = MostRecent.mostRecentSura;
+    mostRecentSuras = MostRecent.getMostRecent();
     await Future.delayed(Duration(seconds: 2));
     setState(() {
 
     });
   }
-
 
   @override
   void initState() {

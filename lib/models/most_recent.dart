@@ -5,4 +5,8 @@ class MostRecent{
   static void addMostRecent(SuraModel suraModel){
     mostRecentSura.add(suraModel);
   }
+
+  static List<SuraModel> getMostRecent(){
+    return mostRecentSura;
+  }
 }
